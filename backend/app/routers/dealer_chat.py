@@ -63,8 +63,10 @@ LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "anthropic").lower()
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022")
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
 STT_API_KEY = os.environ.get("STT_API_KEY", "") or OPENAI_API_KEY
+STT_BASE_URL = os.environ.get("STT_BASE_URL", OPENAI_BASE_URL).rstrip("/")
 STT_MODEL = os.environ.get("STT_MODEL", "whisper-1")
 CHAT_MAX_TOKENS = _env_int("CHAT_MAX_TOKENS", 1024)
 CHAT_HISTORY_LIMIT = _env_int("CHAT_HISTORY_LIMIT", 10)
@@ -811,7 +813,7 @@ async def _run_openai(
             detail="OPENAI_API_KEY is not configured on the server.",
         )
 
-    url = "https://api.openai.com/v1/chat/completions"
+    url = f"{OPENAI_BASE_URL}/chat/completions"
     headers = {
         "Authorization": f"Bearer {OPENAI_API_KEY}",
         "Content-Type": "application/json",
@@ -971,7 +973,7 @@ async def dealer_stt(
 
     async with httpx.AsyncClient(timeout=45.0) as client:
         resp = await client.post(
-            "https://api.openai.com/v1/audio/transcriptions",
+            f"{STT_BASE_URL}/audio/transcriptions",
             headers={"Authorization": f"Bearer {STT_API_KEY}"},
             data=data,
             files=files,
