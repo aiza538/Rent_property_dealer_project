@@ -24,3 +24,28 @@ services:
         value: http://localhost:5173
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: 10080
+      # Dealer AI chat (Phase 3). Set the API key(s) in the Render dashboard.
+      - key: LLM_PROVIDER
+        value: anthropic
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-3-5-sonnet-20241022
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: STT_API_KEY
+        sync: false
+      - key: STT_MODEL
+        value: whisper-1
+      - key: CHAT_MAX_TOKENS
+        value: "1024"
+      - key: CHAT_HISTORY_LIMIT
+        value: "10"
+      - key: CHAT_RATE_LIMIT_PER_MIN
+        value: "20"
+      - key: CHAT_TOKEN_CAP_PER_REQUEST
+        value: "12000"
+      - key: CHAT_CONFIRM_TTL_SECONDS
+        value: "300"

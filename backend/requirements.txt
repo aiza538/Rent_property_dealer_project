@@ -9,3 +9,4 @@ pydantic-settings>=2.2
 httpx>=0.27
 psycopg2-binary>=2.9  # Postgres driver (Supabase/Render); SQLite needs no driver
 fpdf2>=2.7  # rental agreement PDF generation
+python-multipart>=0.0.9  # multipart form upload (dealer chat voice STT)
