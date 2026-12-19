@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { LANGUAGES, useLanguage } from '../i18n';
+import DealerChatWidget from './DealerChatWidget';
 
 export default function Layout({ children }) {
   const { user, logout } = useAuth();
@@ -69,6 +70,7 @@ export default function Layout({ children }) {
       <main className="container">
         {children}
       </main>
+      {user?.role === 'dealer' && <DealerChatWidget />}
     </div>
   );
 }
