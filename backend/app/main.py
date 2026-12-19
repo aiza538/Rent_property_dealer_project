@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .database import Base, engine
-from .routers import auth, dealers, landlords, tenants
+from .routers import auth, dealer_chat, dealers, landlords, tenants
 
 Base.metadata.create_all(bind=engine)
 
@@ -35,6 +35,7 @@ app.include_router(auth.router)
 app.include_router(landlords.router)
 app.include_router(tenants.router)
 app.include_router(dealers.router)
+app.include_router(dealer_chat.router)
 
 
 @app.get("/health")
